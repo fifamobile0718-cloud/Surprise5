@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memories for You ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,serif;background:linear-gradient(180deg,#f0f8f0,#e8f1e8,#d4e4d4);overflow-x:hidden;scroll-behavior:smooth;}
+section{min-height:100vh;padding:80px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;max-width:700px;margin:auto;}
+h1,h2{margin-bottom:20px;color:#4a5568;}
+p,li{margin-bottom:15px;color:#2d3b2d;font-size:1.1rem;}
+ul{list-style:none;padding:0;}
+li{background:#e0f2e0;margin:10px 0;padding:12px;border-radius:20px;}
+button{background:#6b4e6b;color:white;border:none;padding:12px 25px;border-radius:30px;cursor:pointer;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px;}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:10px;transition: transform 0.3s ease;}
+.gallery img:hover{transform:scale(1.05);}
+.youtube{width:100%;height:250px;}
+.youtube iframe{width:100%;height:100%;border-radius:10px;}
+/* PASSWORD PAGE */
+#passwordPage{position:fixed;top:0;left:0;width:100%;height:100%;background:#e8f5e8;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;}
+#passwordPage input{padding:10px;border-radius:20px;border:none;margin-top:10px;}
+
+/* HEART CONFETTI */
+.hearts span{position:fixed;bottom:-50px;animation:heartFloat 10s linear infinite;pointer-events:none;}
+@keyframes heartFloat{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-100vh);opacity:0}}
+
+/* BALLOONS */
+.balloons{position:fixed;width:100%;height:100%;pointer-events:none;}
+.balloon{position:absolute;width:35px;height:45px;background:#8b5e8b;border-radius:50%;animation:float 25s linear infinite;}
+.balloon:nth-child(1){left:10%;animation-delay:0s;}
+.balloon:nth-child(2){left:30%;animation-delay:5s;}
+.balloon:nth-child(3){left:50%;animation-delay:10s;}
+.balloon:nth-child(4){left:70%;animation-delay:15s;}
+.balloon:nth-child(5){left:85%;animation-delay:20s;}
+@keyframes float{0%{transform:translateY(100vh)}100%{transform:translateY(-100vh)}}
+
+@media(max-width:480px){
+  section{padding:60px 15px;}
+  .gallery img{height:140px;}
+  .balloon{width:25px;height:32px;}
+}
+</style>
+</head>
+<body>
+
+<!-- PASSWORD PAGE -->
+<div id="passwordPage">
+<h2>Enter the secret word 🔒</h2>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="checkPass()">Enter</button>
+</div>
+
+<!-- HEART CONFETTI -->
+<div class="hearts"></div>
+
+<!-- BALLOONS -->
+<div class="balloons">
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+</div>
+
+<!-- SECTION 1: Welcome -->
+<section>
+<h1>Hi [Aduu], this page is for you ❤️</h1>
+<p>I made this little website just for you.</p>
+<p>Scroll slowly and enjoy 😉</p>
+</section>
+
+<!-- SECTION 2: Things to experience -->
+<section>
+<h2>Things to experience with you</h2>
+<ul>
+<li>Watching sunset together 🌅</li>
+<li>Walking in rain 🌧</li>
+<li>Travelling together ✈️</li>
+<li>Exploring abundant places 🏞️</li>
+</ul>
+</section>
+
+<!-- SECTION 3: Gallery / Placeholder images -->
+<section>
+<h2>Memories (placeholder)</h2>
+<div class="gallery">
+<img src="https://via.placeholder.com/300x180/e8f5e8/6b4e6b?text=Sunset">
+<img src="https://via.placeholder.com/300x180/f0f8f0/8b5a8b?text=Rain">
+<img src="https://via.placeholder.com/300x180/e8f1e8/4a5568?text=Travel">
+<img src="https://via.placeholder.com/300x180/d4e4d4/6b4e6b?text=Explore">
+</div>
+</section>
+
+<!-- SECTION 4: Personal message -->
+<section>
+<h2>A message from my heart</h2>
+<p>You mean so much to me ❤️. Every moment with you is special and unforgettable.</p>
+</section>
+
+<!-- SECTION 5: Special qualities -->
+<section>
+<h2>Why you are special</h2>
+<ul>
+<li>Your smile</li>
+<li>Your kindness</li>
+<li>Your personality</li>
+<li>The way you make days better</li>
+</ul>
+</section>
+
+<!-- SECTION 6: Music -->
+<section>
+<h2>This song reminds me of you 🎵</h2>
+<div class="youtube">
+<iframe src="https://www.youtube.com/embed/ZVtAEfSgA1c" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
+</section>
+
+<!-- SECTION 7: Secret Message -->
+<section id="secret">
+<h2>If you scrolled all the way here…</h2>
+<p>You unlocked the final secret. You matter to me more than I can say. 💌</p>
+</section>
+
+<script>
+// PASSWORD + MUSIC AUTOPLAY
+function checkPass(){
+    let p = document.getElementById("pass").value;
+    if(p=="forever"){
+        document.getElementById("passwordPage").style.display="none";
+        startHearts();
+        startBalloons();
+        
+        // autoplay YouTube
+        const iframe = document.querySelector("iframe");
+        iframe.src += "?autoplay=1";
+
+        // Extra mobile fix: play on first interaction
+        document.body.addEventListener("click", ()=>{ iframe.src += "&autoplay=1"; }, {once:true});
+        document.body.addEventListener("touchstart", ()=>{ iframe.src += "&autoplay=1"; }, {once:true});
+        document.body.addEventListener("scroll", ()=>{ iframe.src += "&autoplay=1"; }, {once:true});
+    } else {
+        alert("Wrong password");
+    }
+}
+
+// HEART CONFETTI
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("span");
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+10)+"px";
+        document.querySelector(".hearts").appendChild(heart);
+        setTimeout(()=>heart.remove(),10000);
+    },800);
+}
+
+// BALLOONS
+function startBalloons(){
+    const balloons=document.querySelectorAll(".balloon");
+    balloons.forEach(b=>{
+        b.style.top=(Math.random()*50 + 50)+"vh";
+    });
+}
+
+// SECRET MESSAGE ON SCROLL
+let secretShown=false;
+window.addEventListener("scroll",()=>{
+    if(!secretShown && (window.innerHeight + window.scrollY >= document.body.offsetHeight - 50)){
+        secretShown=true;
+        document.getElementById("secret").scrollIntoView({behavior:"smooth"});
+    }
+});
+</script>
+
+</body>
+</html>
